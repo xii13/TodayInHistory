@@ -1,0 +1,4 @@
+/* 主內容區：限制成手機寬度並置中 */
+.block-container {
+    max-width: 390px;
+}

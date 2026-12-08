@@ -5,12 +5,26 @@ import streamlit as st
 
 today = date.today()
 
-st.title("時光便利貼 Today in History")
-st.write("選擇一個日期，看看歷史上的今天發生了什麼事。")
+with open("style.css", encoding="utf-8") as file:
+    st.markdown(f"<style>{file.read()}</style>", unsafe_allow_html=True)
 
-month = st.selectbox("月份", list(range(1, 13)), index=today.month - 1)
+# 先預留小工具的位置，等選好日期再填入內容
+widget = st.container(border=True)
+
+col_month, col_day = st.columns(2)
+
+with col_month:
+    month = st.selectbox("月份", list(range(1, 13)), index=today.month - 1)
+
 days_in_month = calendar.monthrange(2024, month)[1]
 default_day = min(today.day, days_in_month)
-day = st.selectbox("日期", list(range(1, days_in_month + 1)), index=default_day - 1)
 
-st.write(f"{month} 月 {day} 日")
+with col_day:
+    day = st.selectbox("日期", list(range(1, days_in_month + 1)), index=default_day - 1)
+
+with widget:
+    st.subheader(f"{month} 月 {day} 日")
+    st.caption("時光便利貼 Today in History")
+    for section in ["世界歷史", "台灣歷史", "今日有點不一樣"]:
+        st.markdown(f"**{section}**")
+        st.write("內容整理中，敬請期待！")
