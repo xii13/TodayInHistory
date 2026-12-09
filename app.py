@@ -3,6 +3,7 @@ from datetime import date
 
 import streamlit as st
 
+import ai_helper
 import wikipedia_api
 
 today = date.today()
@@ -27,14 +28,15 @@ default_day = min(today.day, days_in_month)
 with col_day:
     day = st.selectbox("日期", list(range(1, days_in_month + 1)), index=default_day - 1)
 
-# 即時取得這一天的 Wikipedia 資料（事件、出生、逝世）
+# 即時取得這一天的 Wikipedia 資料（事件、出生、逝世），交給 Gemini 整理
 records = wikipedia_api.get_onthisday(month, day)
+with st.spinner("AI 整理中，請稍候..."):
+    results = ai_helper.organize_history(records)  # 已依總分由高到低排序
 
-# 暫時版本（S2）：世界歷史先顯示第一筆資料的原文，S3 之後改為 AI 整理的結果
 sections = {
-    "世界歷史": [{"year": e["year"], "title": e["text"], "description": "（尚未經過 AI 整理）"} for e in records[:1]],
-    "台灣歷史": [],
-    "今日有點不一樣": [],
+    "世界歷史": [r for r in results if r["region"] == "world"],
+    "台灣歷史": [r for r in results if r["region"] == "taiwan"],
+    "今日有點不一樣": [],  # S7 再加入趣味日
 }
 
 with widget:
