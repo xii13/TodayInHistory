@@ -71,24 +71,77 @@ def merge_results(records, items):
     return results
 
 
-def organize_history(records):
-    """把一天的 Wikipedia 資料送給 Gemini，回傳整理、驗證、排序後的結果。"""
+def merge_fun_results(search_results, items):
+    """驗證 AI 挑出的趣味日，補上來源資料，計算總分並排序。"""
+    raw_by_id = {result["id"]: result for result in search_results}
+    results = []
+    used_titles = []
+
+    for item in items:
+        problems = []
+        for key in ["id", "title", "description", "scores"]:
+            if key not in item:
+                problems.append(f"缺少欄位 {key}")
+        if not problems:
+            if item["id"] not in raw_by_id:
+                problems.append(f"id 不存在：{item['id']}")
+            if item["title"] in used_titles:
+                problems.append("節日重複")  # 同一個 id 可以出現多次，但節日不能重複
+            for key in SCORE_KEYS:
+                if item["scores"].get(key) not in [0, 1, 2]:
+                    problems.append(f"分數 {key} 不是 0、1、2")
+        if problems:
+            print("捨棄一筆趣味日：", "；".join(problems))
+            continue
+        used_titles.append(item["title"])
+
+        raw = raw_by_id[item["id"]]
+        results.append({
+            "year": None,                     # 趣味日沒有年份
+            "title": item["title"],
+            "description": item["description"],
+            "event_type": "fun_day",
+            "region": "fun",
+            "scores": item["scores"],
+            "total_score": sum(item["scores"][key] for key in SCORE_KEYS),
+            "source_text": raw["text"],       # 搜尋結果的摘要與網址，AI 碰不到
+            "source_url": raw["source_url"],
+        })
+
+    results.sort(key=lambda r: r["total_score"], reverse=True)
+    return results
+
+
+def ask_gemini(prompt_path, data_text):
+    """把 Prompt 和資料送給 Gemini，回傳讀成 Python 資料的 JSON 結果。"""
     load_dotenv()  # 從 .env 讀取 API Key
     # timeout：最多等 120 秒（單位是毫秒）
     client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"),
                           http_options=types.HttpOptions(timeout=120000))
 
-    with open("prompts/history_prompt.txt", encoding="utf-8") as file:
+    with open(prompt_path, encoding="utf-8") as file:
         prompt = file.read()
 
     response = client.models.generate_content(
         model=MODEL,
-        contents=prompt + json.dumps(records, ensure_ascii=False),
+        contents=prompt + data_text,
         # 要求 Gemini 直接回傳 JSON 格式
         config=types.GenerateContentConfig(response_mime_type="application/json"),
     )
-    items = json.loads(response.text)
+    return json.loads(response.text)
+
+
+def organize_history(records):
+    """把一天的 Wikipedia 資料送給 Gemini，回傳整理、驗證、排序後的結果。"""
+    items = ask_gemini("prompts/history_prompt.txt", json.dumps(records, ensure_ascii=False))
     return merge_results(records, items)
+
+
+def organize_fun(month, day, search_results):
+    """把趣味日的搜尋結果送給 Gemini，回傳挑選、驗證、排序後的結果。"""
+    data_text = f"指定日期：{month} 月 {day} 日\n" + json.dumps(search_results, ensure_ascii=False)
+    items = ask_gemini("prompts/fun_prompt.txt", data_text)
+    return merge_fun_results(search_results, items)
 
 
 # 直接執行這個檔案時，整理 12/9 的資料做測試

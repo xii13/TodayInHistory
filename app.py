@@ -6,6 +6,7 @@ from pathlib import Path
 import streamlit as st
 
 import ai_helper
+import fun_search
 import wikipedia_api
 
 today = date.today()
@@ -32,14 +33,26 @@ with col_day:
 
 # 快取：這一天整理過就直接讀檔，沒有才即時抓取並交給 Gemini 整理
 cache_path = Path("data/cache") / f"{month:02d}_{day:02d}.json"
+errors = []  # 畫面上要顯示的錯誤提示
 if cache_path.exists():
     with open(cache_path, encoding="utf-8") as file:
         results = json.load(file)
 else:
-    records = wikipedia_api.get_onthisday(month, day)  # 事件、出生、逝世
+    results = []
     with st.spinner("AI 整理中，請稍候..."):
-        results = ai_helper.organize_history(records)  # 已依總分由高到低排序
-    if results:  # 有整理出內容才存檔
+        try:
+            records = wikipedia_api.get_onthisday(month, day)  # 事件、出生、逝世
+            results = ai_helper.organize_history(records)  # 已依總分由高到低排序
+        except Exception as error:  # 失敗時不讓程式當掉，改成顯示提示
+            print("歷史整理失敗：", error)  # 詳細原因印在終端機
+            errors.append("歷史內容暫時無法整理（AI 可能太忙），請稍後再試。")
+        try:
+            search_results = fun_search.search_fun_days(month, day)
+            results = results + ai_helper.organize_fun(month, day, search_results)  # 兩份結果接在一起
+        except Exception as error:
+            print("趣味日整理失敗：", error)
+            errors.append("趣味日暫時無法整理，請稍後再試。")
+    if results and not errors:  # 全部成功才存檔，避免存到缺一半的結果
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         with open(cache_path, "w", encoding="utf-8") as file:
             json.dump(results, file, ensure_ascii=False, indent=2)
@@ -47,12 +60,14 @@ else:
 sections = {
     "世界歷史": [r for r in results if r["region"] == "world"],
     "台灣歷史": [r for r in results if r["region"] == "taiwan"],
-    "今日有點不一樣": [],  # S7 再加入趣味日
+    "今日有點不一樣": [r for r in results if r["region"] == "fun"],
 }
 
 with widget:
     st.subheader(f"{month} 月 {day} 日")
     st.caption("時光便利貼 Today in History")
+    for message in errors:
+        st.warning(message)
     for section, items in sections.items():
         st.markdown(f'<span class="section-tag">{section}</span>', unsafe_allow_html=True)
         if items:
