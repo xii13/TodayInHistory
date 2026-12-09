@@ -3,6 +3,8 @@ from datetime import date
 
 import streamlit as st
 
+import wikipedia_api
+
 today = date.today()
 
 with open("style.css", encoding="utf-8") as file:
@@ -25,12 +27,14 @@ default_day = min(today.day, days_in_month)
 with col_day:
     day = st.selectbox("日期", list(range(1, days_in_month + 1)), index=default_day - 1)
 
-# 這一天整理好的資料（依總分由高到低排序），依地區分組；S2 起改為即時抓取
-records = []
+# 即時取得這一天的 Wikipedia 資料（事件、出生、逝世）
+records = wikipedia_api.get_onthisday(month, day)
+
+# 暫時版本（S2）：世界歷史先顯示第一筆資料的原文，S3 之後改為 AI 整理的結果
 sections = {
-    "世界歷史": [r for r in records if r["region"] == "world"],
-    "台灣歷史": [r for r in records if r["region"] == "taiwan"],
-    "今日有點不一樣": [r for r in records if r["region"] == "fun"],
+    "世界歷史": [{"year": e["year"], "title": e["text"], "description": "（尚未經過 AI 整理）"} for e in records[:1]],
+    "台灣歷史": [],
+    "今日有點不一樣": [],
 }
 
 with widget:
