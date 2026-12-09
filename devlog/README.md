@@ -5,4 +5,4 @@
 | 日期 | 任務編號 | 當日重點 | 主要異動檔案 |
 |---|---|---|---|
 | [2026-12-08](2026-12-08.md) | #01～#02 | 建立開發紀錄制度、還原台灣蒐集器、CLAUDE.md 開發規則 | devlog/、CLAUDE.md、collect_taiwan.py |
-| [2026-12-09](2026-12-09.md) | #03～#22 | 清除程式碼重新開始、git 初始化、手機桌面小工具介面（日期選單、手機外框、便利貼樣式）、開發紀錄改為每日一檔、Wikipedia 蒐集器（取得資料、原始層資料格式、存檔） | app.py、style.css、collect_wikipedia.py、data/raw/、devlog/ |
+| [2026-12-09](2026-12-09.md) | #03～#27 | 清除程式碼重新開始、git 初始化、手機桌面小工具介面（日期選單、手機外框、便利貼樣式）、開發紀錄改為每日一檔、Wikipedia 蒐集器（取得資料、原始層資料格式、存檔）、Gemini 串接規劃與連線測試、AI Prompt 與首次測試、AI 輸出驗證 | app.py、style.css、collect_wikipedia.py、ai_helper.py、prompts/、data/raw/、devlog/ |
