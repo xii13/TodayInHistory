@@ -1,10 +1,15 @@
 import json
 import os
+import time
+from collections import Counter
+from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
 
 MODEL = "gemini-3.1-flash-lite"
+BATCH_SIZE = 20    # 每次送給 AI 的筆數
+WAIT_SECONDS = 5   # 每批之間等待的秒數
 
 EVENT_TYPES = [
     "politics_society", "science_technology", "people", "culture_entertainment",
@@ -42,6 +47,94 @@ def check_item(item):
 
     return problems
 
+
+def build_record(raw, item, problems):
+    """把原始資料和 AI 結果合併成一筆完整資料。"""
+    # 總分：只加總合法的分數（0、1、2）
+    scores = item.get("scores", {})
+    total = 0
+    for key in SCORE_KEYS:
+        if scores.get(key) in [0, 1, 2]:
+            total += scores[key]
+
+    # 收錄建議：依 PRD §4.2 的分數區間
+    if total >= 7:
+        recommendation = "include"
+    elif total >= 5:
+        recommendation = "manual_review"
+    else:
+        recommendation = "exclude"
+
+    # 自動檢查發現的問題，附加在備註後面，交給人工審核
+    notes = item.get("review_notes", "")
+    if problems:
+        notes = (notes + " " if notes else "") + "〔自動檢查〕" + "；".join(problems)
+
+    date_type = item.get("date_type", "unknown")
+
+    return {
+        # 來自原始資料（AI 碰不到）
+        "id": raw["id"],
+        "source": raw["source"],
+        "month": raw["month"],
+        "day": raw["day"],
+        "year": raw["year"],
+        "kind": raw["kind"],
+        "source_text": raw["text"],
+        "source_url": raw["source_url"],
+        # 來自 AI
+        "title": item.get("title", ""),
+        "description": item.get("description", ""),
+        "discovery_value": item.get("discovery_value", ""),
+        "region": item.get("region", ""),
+        "event_type": item.get("event_type", ""),
+        "date_type": date_type,
+        "scores": scores,
+        # 由 Python 產生
+        "total_score": total,
+        "recommendation": recommendation,
+        "review_status": "pending_date_review" if date_type == "unknown" else "pending_review",
+        "review_notes": notes,
+    }
+
+
+def process_batch(batch):
+    """把一批原始資料送給 AI，驗證並合併後回傳。"""
+    response = client.models.generate_content(
+        model=MODEL,
+        contents=prompt + json.dumps(batch, ensure_ascii=False),
+    )
+
+    # 驗證 1：回傳內容能不能讀成 JSON
+    try:
+        results = json.loads(response.text)
+    except json.JSONDecodeError:
+        print("  AI 回傳的不是合法 JSON，這一批略過。原始內容：")
+        print(response.text)
+        return []
+
+    # 驗證 2：id 有沒有漏掉或多出來
+    input_ids = [record["id"] for record in batch]
+    output_ids = [item.get("id") for item in results]
+    missing = [i for i in input_ids if i not in output_ids]
+    extra = [i for i in output_ids if i not in input_ids]
+    if missing:
+        print("  缺少的 id：", missing)
+    if extra:
+        print("  多出的 id：", extra)
+
+    # 驗證 3：逐筆檢查內容，並和原始資料合併
+    raw_by_id = {record["id"]: record for record in batch}
+    merged = []
+    for item in results:
+        raw = raw_by_id.get(item.get("id"))
+        if raw is None:
+            continue  # 多出的 id 上面已經印出，這裡略過
+        problems = check_item(item)
+        merged.append(build_record(raw, item, problems))
+    return merged
+
+
 # 從 .env 讀取 API Key
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
@@ -52,31 +145,22 @@ with open("prompts/history_filter_prompt.txt", encoding="utf-8") as file:
 with open("data/raw/wikipedia_12_09_zh.json", encoding="utf-8") as file:
     records = json.load(file)
 
-# 測試：先送前 3 筆
-batch = records[:3]
-response = client.models.generate_content(
-    model=MODEL,
-    contents=prompt + json.dumps(batch, ensure_ascii=False),
-)
+# 分批送給 AI
+all_records = []
+for start in range(0, len(records), BATCH_SIZE):
+    batch = records[start:start + BATCH_SIZE]
+    print(f"處理第 {start + 1}～{start + len(batch)} 筆...")
+    all_records.extend(process_batch(batch))
+    time.sleep(WAIT_SECONDS)
 
-# 驗證 1：回傳內容能不能讀成 JSON
-try:
-    results = json.loads(response.text)
-except json.JSONDecodeError:
-    print("AI 回傳的不是合法 JSON，原始內容如下：")
-    print(response.text)
-    results = []
+# 存成整理後的資料檔
+output_path = Path("data/processed") / "wikipedia_12_09_zh.json"
+output_path.parent.mkdir(parents=True, exist_ok=True)
+with open(output_path, "w", encoding="utf-8") as file:
+    json.dump(all_records, file, ensure_ascii=False, indent=2)
 
-# 驗證 2：id 有沒有漏掉或多出來
-input_ids = [record["id"] for record in batch]
-output_ids = [item.get("id") for item in results]
-print("缺少的 id：", [i for i in input_ids if i not in output_ids])
-print("多出的 id：", [i for i in output_ids if i not in input_ids])
-
-# 驗證 3：逐筆檢查內容
-for item in results:
-    problems = check_item(item)
-    if problems:
-        print("✗", item.get("id"), problems)
-    else:
-        print("✓", item["id"], item["title"], "／", item["description"])
+# 統計
+print("完成", len(all_records), "/", len(records), "筆，已儲存：", output_path)
+print("收錄建議：", Counter(r["recommendation"] for r in all_records))
+print("地區：", Counter(r["region"] for r in all_records))
+print("有自動檢查問題：", sum("〔自動檢查〕" in r["review_notes"] for r in all_records), "筆")
