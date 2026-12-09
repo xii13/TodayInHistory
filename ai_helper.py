@@ -5,7 +5,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-MODEL = "gemini-3.5-flash-lite"
+# 依序嘗試的模型（都是免費模型）：第一個失敗（例如 503 太忙）就換下一個
+MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 
 EVENT_TYPES = [
     "politics_society", "science_technology", "people", "culture_entertainment",
@@ -122,13 +123,19 @@ def ask_gemini(prompt_path, data_text):
     with open(prompt_path, encoding="utf-8") as file:
         prompt = file.read()
 
-    response = client.models.generate_content(
-        model=MODEL,
-        contents=prompt + data_text,
-        # 要求 Gemini 直接回傳 JSON 格式
-        config=types.GenerateContentConfig(response_mime_type="application/json"),
-    )
-    return json.loads(response.text)
+    for model in MODELS:
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt + data_text,
+                # 要求 Gemini 直接回傳 JSON 格式
+                config=types.GenerateContentConfig(response_mime_type="application/json"),
+            )
+            return json.loads(response.text)  # 成功就直接回傳，不再試下一個
+        except Exception as error:
+            print(f"{model} 失敗：{error}")
+            last_error = error
+    raise last_error  # 全部模型都失敗，把最後的錯誤交給 app.py 處理
 
 
 def organize_history(records):

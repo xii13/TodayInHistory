@@ -44,7 +44,7 @@
 
 - 日期範圍為全年 366 天（含 2 月 29 日）。
 - 每天三個區塊：世界歷史、台灣歷史、今日有點不一樣。每個區塊顯示 1 則（標題＋15～20 字說明）。
-- 內容由 AI 即時整理，**沒有人工審核**；畫面需標示「AI 整理，內容僅供參考」。
+- 內容由 AI 即時整理，**沒有人工審核**；畫面不另外標示（使用者決定），報告時需說明。
 - 某些日期可能找不到台灣歷史或趣味日內容，此時顯示友善的空狀態訊息。
 
 ---
@@ -58,7 +58,7 @@
 ## 2.2 主要使用情境
 
 1. 使用者開啟網站，畫面呈現手機外框與小工具，預設為今天的日期。
-2. 使用者透過月份與日期選單選擇日期。
+2. 使用者透過月份與日期選單選擇日期，再按下方的 🔍 圓形按鈕查詢（剛打開時自動查詢今天；只改選單不會重新查詢）。
 3. 系統檢查該日期是否有快取：
    - 有：立即顯示。
    - 沒有：顯示「整理中」提示，即時抓取並交給 AI 整理，完成後顯示並存成快取。
@@ -161,7 +161,7 @@ https://zh.wikipedia.org/api/rest_v1/feed/onthisday/all/{MM}/{DD}
 
 - Gemini 免費方案**不能**使用 Google 搜尋連網（2026-12-09 實測，見開發紀錄 #39），所以搜尋由 `ddgs` 負責。
 - OpenAI、Claude 的 API 沒有免費方案，不使用。
-- Gemini 免費額度用完或伺服器忙碌（503）時：顯示錯誤訊息、不存快取，稍後再試。目前不設置其他 AI 備援。
+- Gemini 伺服器忙碌（503）或其他錯誤時：先自動改用備用模型 `gemini-3.1-flash-lite`；兩個模型都失敗才顯示錯誤訊息、不存快取，稍後再試。不使用其他公司的 AI。
 
 ---
 
@@ -175,7 +175,7 @@ https://zh.wikipedia.org/api/rest_v1/feed/onthisday/all/{MM}/{DD}
 | Streamlit | 網頁介面 |
 | requests | 呼叫 Wikipedia API |
 | ddgs | 網路搜尋趣味日 |
-| google-genai | 呼叫 Gemini API（模型：`gemini-3.5-flash-lite`，免費方案） |
+| google-genai | 呼叫 Gemini API（主要模型 `gemini-3.5-flash-lite`；失敗時自動改用備用模型 `gemini-3.1-flash-lite`，皆為免費方案） |
 | python-dotenv | 從 `.env` 讀取 API Key |
 | JSON | 快取整理後的結果 |
 
@@ -276,15 +276,16 @@ v1 的 `collect_wikipedia.py`、`database.py`、`review.py`、`collect_fun_days.
 | 步驟 | 內容 | 檔案 | 大約行數 | 狀態 |
 |---|---|---|---|---|
 | — | 手機外框、小工具樣式、日期選單 | `app.py`、`style.css` | — | ✅ 已完成（v1） |
-| S1 | 函式 `get_onthisday(month, day)`：即時取得 Wikipedia 的事件、出生、逝世並整理成清單，不存檔 | `wikipedia_api.py`（新） | 40 | |
-| S2 | 小工具先直接顯示 Wikipedia 的第一筆事件（還沒有 AI），確認即時抓取可行 | `app.py` | 10 | |
-| S3 | 函式 `organize_history(records)`：一次送給 Gemini，回傳世界、台灣各前 3 名；驗證並計算總分、排序 | `ai_helper.py`（改寫）、`prompts/history_prompt.txt` | 60 | |
-| S4 | 小工具顯示 AI 整理後的世界、台灣歷史；整理時顯示「整理中」 | `app.py` | 15 | |
-| S5 | JSON 快取：有檔案就讀，沒有就整理後存檔 | `app.py` | 15 | |
-| S6 | 函式 `search_fun_days(month, day)`：用 ddgs 搜尋，回傳搜尋結果清單 | `fun_search.py`（新） | 25 | |
-| S7 | 函式 `organize_fun(candidates)`；小工具顯示「今日有點不一樣」 | `ai_helper.py`、`prompts/fun_prompt.txt`、`app.py` | 50 | |
-| S8 | 錯誤處理（API 失敗、搜不到）與「AI 整理」標示 | `app.py` | 15 | |
-| S9 | 更新 `requirements.txt`（加入 ddgs、移除不用的套件）、預先產生展示日期的快取 | 多個 | — | |
+| S1 | 函式 `get_onthisday(month, day)`：即時取得 Wikipedia 的事件、出生、逝世並整理成清單，不存檔 | `wikipedia_api.py`（新） | 40 | ✅ |
+| S2 | 小工具先直接顯示 Wikipedia 的第一筆事件（還沒有 AI），確認即時抓取可行 | `app.py` | 10 | ✅ |
+| S3 | 函式 `organize_history(records)`：一次送給 Gemini，回傳世界、台灣各前 3 名；驗證並計算總分、排序 | `ai_helper.py`（改寫）、`prompts/history_prompt.txt` | 60 | ✅ |
+| S4 | 小工具顯示 AI 整理後的世界、台灣歷史；整理時顯示「整理中」 | `app.py` | 15 | ✅ |
+| S5 | JSON 快取：有檔案就讀，沒有就整理後存檔 | `app.py` | 15 | ✅ |
+| S6 | 函式 `search_fun_days(month, day)`：用 ddgs 搜尋，回傳搜尋結果清單 | `fun_search.py`（新） | 25 | ✅ |
+| S7 | 函式 `organize_fun(month, day, search_results)`；小工具顯示「今日有點不一樣」 | `ai_helper.py`、`prompts/fun_prompt.txt`、`app.py` | 50 | ✅ |
+| S8 | 錯誤處理（API 失敗、搜不到） | `app.py` | 15 | ✅ |
+| S9 | 更新 `requirements.txt`（加入 ddgs、移除不用的套件）、預先產生展示日期的快取 | 多個 | — | 進行中（套件清單完成；快取待產生） |
+| S10 | 🔍 查詢按鈕、備用模型、文字調整（使用者追加） | `app.py`、`style.css`、`ai_helper.py` | 30 | ✅ |
 
 ---
 
@@ -314,7 +315,7 @@ v1 的 `collect_wikipedia.py`、`database.py`、`review.py`、`collect_fun_days.
 | 免費額度用完 | 快取避免重複請求；展示前預先準備 |
 | ddgs 被限流、結果不固定 | try/except；搜不到就顯示空狀態 |
 | AI 補充原文沒有的內容 | Prompt 明文禁止；Python 檢查來源網址；可直接修改快取檔 |
-| 沒有人工審核 | 畫面標示「AI 整理，內容僅供參考」；報告時說明取捨 |
+| 沒有人工審核 | 報告時說明取捨 |
 | 台灣歷史內容少 | 接受部分日期為空；其他來源：**待確認** |
 
 ## API 與安全

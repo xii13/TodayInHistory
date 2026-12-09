@@ -66,3 +66,19 @@
     border-radius: 40px;
     box-shadow: 0 0 0 10px #111111, 0 20px 40px rgba(0, 0, 0, 0.5);
 }
+
+/* 查詢按鈕：置中的小圓圈 */
+.st-key-query {
+    align-self: center;
+    margin: 0 auto;
+}
+
+.st-key-query button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #FFF9EE;
+    border: 2px solid #B98B60;
+}
