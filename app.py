@@ -1,5 +1,7 @@
 import calendar
+import json
 from datetime import date
+from pathlib import Path
 
 import streamlit as st
 
@@ -28,10 +30,19 @@ default_day = min(today.day, days_in_month)
 with col_day:
     day = st.selectbox("日期", list(range(1, days_in_month + 1)), index=default_day - 1)
 
-# 即時取得這一天的 Wikipedia 資料（事件、出生、逝世），交給 Gemini 整理
-records = wikipedia_api.get_onthisday(month, day)
-with st.spinner("AI 整理中，請稍候..."):
-    results = ai_helper.organize_history(records)  # 已依總分由高到低排序
+# 快取：這一天整理過就直接讀檔，沒有才即時抓取並交給 Gemini 整理
+cache_path = Path("data/cache") / f"{month:02d}_{day:02d}.json"
+if cache_path.exists():
+    with open(cache_path, encoding="utf-8") as file:
+        results = json.load(file)
+else:
+    records = wikipedia_api.get_onthisday(month, day)  # 事件、出生、逝世
+    with st.spinner("AI 整理中，請稍候..."):
+        results = ai_helper.organize_history(records)  # 已依總分由高到低排序
+    if results:  # 有整理出內容才存檔
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(cache_path, "w", encoding="utf-8") as file:
+            json.dump(results, file, ensure_ascii=False, indent=2)
 
 sections = {
     "世界歷史": [r for r in results if r["region"] == "world"],
