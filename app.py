@@ -12,7 +12,7 @@ with open("style.css", encoding="utf-8") as file:
 st.markdown('<div class="status-bar"><span>9:41</span><span>▂▄▆█ 🔋</span></div>', unsafe_allow_html=True)
 
 # 先預留小工具的位置，等選好日期再填入內容
-widget = st.container(border=True)
+widget = st.container(key="widget")
 
 col_month, col_day = st.columns(2)
 
@@ -29,5 +29,5 @@ with widget:
     st.subheader(f"{month} 月 {day} 日")
     st.caption("時光便利貼 Today in History")
     for section in ["世界歷史", "台灣歷史", "今日有點不一樣"]:
-        st.markdown(f"**{section}**")
+        st.markdown(f'<span class="section-tag">{section}</span>', unsafe_allow_html=True)
         st.write("內容整理中，敬請期待！")
