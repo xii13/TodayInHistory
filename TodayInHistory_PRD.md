@@ -175,7 +175,7 @@ https://zh.wikipedia.org/api/rest_v1/feed/onthisday/all/{MM}/{DD}
 | Streamlit | 網頁介面 |
 | requests | 呼叫 Wikipedia API |
 | ddgs | 網路搜尋趣味日 |
-| google-genai | 呼叫 Gemini API（模型：`gemini-3.1-flash-lite`） |
+| google-genai | 呼叫 Gemini API（模型：`gemini-3.5-flash-lite`，免費方案） |
 | python-dotenv | 從 `.env` 讀取 API Key |
 | JSON | 快取整理後的結果 |
 

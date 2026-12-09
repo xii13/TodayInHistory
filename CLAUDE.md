@@ -1,3 +1,6 @@
+# 硬性規定
+永遠不能讀取寫入 .env 的內容也不准輸出到 terminal 中 ，在撰寫程式時僅寫變數名結束時提醒使用者需自行補上該內容
+
 # 時光便利貼 Today in History：開發規則
 
 專案需求請見 `TodayInHistory_PRD.md`。
