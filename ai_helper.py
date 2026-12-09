@@ -6,6 +6,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 MODEL = "gemini-3.1-flash-lite"
 BATCH_SIZE = 20    # 每次送給 AI 的筆數
@@ -137,30 +138,49 @@ def process_batch(batch):
 
 # 從 .env 讀取 API Key
 load_dotenv()
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+# timeout：最多等 120 秒（單位是毫秒），避免連線卡住時一直等下去
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"), http_options=types.HttpOptions(timeout=120000))
 
-# 讀取 Prompt 與原始資料
+# 讀取 Prompt
 with open("prompts/history_filter_prompt.txt", encoding="utf-8") as file:
     prompt = file.read()
-with open("data/raw/wikipedia_12_09_zh.json", encoding="utf-8") as file:
-    records = json.load(file)
 
-# 分批送給 AI
-all_records = []
-for start in range(0, len(records), BATCH_SIZE):
-    batch = records[start:start + BATCH_SIZE]
-    print(f"處理第 {start + 1}～{start + len(batch)} 筆...")
-    all_records.extend(process_batch(batch))
-    time.sleep(WAIT_SECONDS)
 
-# 存成整理後的資料檔
-output_path = Path("data/processed") / "wikipedia_12_09_zh.json"
-output_path.parent.mkdir(parents=True, exist_ok=True)
-with open(output_path, "w", encoding="utf-8") as file:
-    json.dump(all_records, file, ensure_ascii=False, indent=2)
+def process_day(raw_path):
+    """整理一天的原始資料，存到 data/processed/（同檔名）。"""
+    output_path = Path("data/processed") / raw_path.name
+    if output_path.exists():
+        print(raw_path.name, "已經整理過，跳過")
+        return
 
-# 統計
-print("完成", len(all_records), "/", len(records), "筆，已儲存：", output_path)
-print("收錄建議：", Counter(r["recommendation"] for r in all_records))
-print("地區：", Counter(r["region"] for r in all_records))
-print("有自動檢查問題：", sum("〔自動檢查〕" in r["review_notes"] for r in all_records), "筆")
+    with open(raw_path, encoding="utf-8") as file:
+        records = json.load(file)
+    records = [r for r in records if r["source_url"]]  # 排除沒有來源網址的資料
+
+    # 分批送給 AI
+    all_records = []
+    for start in range(0, len(records), BATCH_SIZE):
+        batch = records[start:start + BATCH_SIZE]
+        print(f"{raw_path.name}：處理第 {start + 1}～{start + len(batch)} 筆...")
+        try:
+            all_records.extend(process_batch(batch))
+        except Exception as error:  # AI 沒有回應或出錯：跳過這一批，繼續下一批
+            print(f"  第 {start + 1}～{start + len(batch)} 筆 AI 沒有回應，跳過（{type(error).__name__}）")
+        time.sleep(WAIT_SECONDS)
+
+    # 有缺漏仍然存檔，但印出少了幾筆
+    if len(all_records) < len(records):
+        print(f"  注意：{raw_path.name} 少了 {len(records) - len(all_records)} 筆")
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as file:
+        json.dump(all_records, file, ensure_ascii=False, indent=2)
+
+    # 統計
+    print("完成", len(all_records), "筆，已儲存：", output_path)
+    print("  收錄建議：", Counter(r["recommendation"] for r in all_records))
+    print("  地區：", Counter(r["region"] for r in all_records))
+
+
+for raw_path in sorted(Path("data/raw").glob("wikipedia_12_*_zh.json")):
+    process_day(raw_path)

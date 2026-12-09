@@ -3,8 +3,6 @@ from datetime import date
 
 import streamlit as st
 
-import database
-
 today = date.today()
 
 with open("style.css", encoding="utf-8") as file:
@@ -27,8 +25,8 @@ default_day = min(today.day, days_in_month)
 with col_day:
     day = st.selectbox("日期", list(range(1, days_in_month + 1)), index=default_day - 1)
 
-# 查詢這一天已核准的資料（已依總分由高到低排序），依地區分組
-records = database.get_approved_records(month, day)
+# 這一天整理好的資料（依總分由高到低排序），依地區分組；S2 起改為即時抓取
+records = []
 sections = {
     "世界歷史": [r for r in records if r["region"] == "world"],
     "台灣歷史": [r for r in records if r["region"] == "taiwan"],
