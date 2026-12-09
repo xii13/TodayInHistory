@@ -1,4 +1,31 @@
-/* 主內容區：限制成手機寬度並置中 */
+/* 手機外面的網頁背景：深灰色，像桌面 */
+.stApp {
+    background-color: #3A3A3A;
+}
+
+/* 隱藏 Streamlit 上方的選單列 */
+.stAppHeader {
+    display: none;
+}
+
+/* 手機狀態列：時間在左、訊號和電量在右 */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    color: #49352B;
+}
+
+/* 主內容區：做成手機螢幕 */
 .block-container {
     max-width: 390px;
+    height: 844px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    margin: 40px auto;
+    padding: 24px 16px;
+    background-color: #F3E8D5;
+    border-radius: 40px;
+    box-shadow: 0 0 0 10px #111111, 0 20px 40px rgba(0, 0, 0, 0.5);
 }

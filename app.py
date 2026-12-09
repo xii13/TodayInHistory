@@ -8,6 +8,9 @@ today = date.today()
 with open("style.css", encoding="utf-8") as file:
     st.markdown(f"<style>{file.read()}</style>", unsafe_allow_html=True)
 
+# 手機狀態列（裝飾用）
+st.markdown('<div class="status-bar"><span>9:41</span><span>▂▄▆█ 🔋</span></div>', unsafe_allow_html=True)
+
 # 先預留小工具的位置，等選好日期再填入內容
 widget = st.container(border=True)
 
