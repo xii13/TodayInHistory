@@ -3,4 +3,4 @@ pandas
 google-genai
 python-dotenv
 streamlit
-
+ddgs
