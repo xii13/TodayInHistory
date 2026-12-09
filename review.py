@@ -2,15 +2,17 @@ import json
 
 import database
 
-INPUT_PATH = "data/processed/wikipedia_12_09_zh.json"
+INPUT_PATHS = ["data/processed/wikipedia_12_09_zh.json", "data/processed/fun_days.json"]
 
-with open(INPUT_PATH, encoding="utf-8") as file:
-    records = json.load(file)
+records = []
+for path in INPUT_PATHS:
+    with open(path, encoding="utf-8") as file:
+        records.extend(json.load(file))  # 把每個檔案的資料接在一起
 
 # 只審核 AI 建議 include 或 manual_review、而且還沒審過的資料，分數高的先
 reviewed = database.get_reviewed_ids()
 candidates = [r for r in records if r["recommendation"] != "exclude" and r["id"] not in reviewed]
-candidates.sort(key=lambda r: r["total_score"], reverse=True)
+candidates.sort(key=lambda r: (r["region"] == "fun", r["total_score"]), reverse=True)  # 趣味日先，再依分數
 
 print(f"待審核 {len(candidates)} 筆。輸入 y 通過／n 不通過／e 修改後通過／q 離開")
 

@@ -32,7 +32,7 @@ records = database.get_approved_records(month, day)
 sections = {
     "世界歷史": [r for r in records if r["region"] == "world"],
     "台灣歷史": [r for r in records if r["region"] == "taiwan"],
-    "今日有點不一樣": [],  # 趣味日資料之後再加入
+    "今日有點不一樣": [r for r in records if r["region"] == "fun"],
 }
 
 with widget:
