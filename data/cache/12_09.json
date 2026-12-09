@@ -1,0 +1,155 @@
+[
+  {
+    "year": 2016,
+    "title": "韓國總統朴槿惠遭彈劾",
+    "description": "國會通過彈劾案，成為史上首位任內被彈劾總統。",
+    "event_type": "politics_society",
+    "region": "world",
+    "scores": {
+      "historical_significance": 2,
+      "knowledge_value": 2,
+      "story_value": 2,
+      "uniqueness": 2,
+      "public_relevance": 2
+    },
+    "total_score": 10,
+    "source_text": "韓國總統朴槿惠因崔順實事件而遭到韓國國會以234票贊成，56票反對通過彈劾案，成為韓國史上第一位任內被彈劾的總統，其總統職權立即停止，由總理黃教安暫代。",
+    "source_url": "https://zh.wikipedia.org/wiki/%E6%9C%B4%E6%A7%BF%E6%83%A0"
+  },
+  {
+    "year": 1993,
+    "title": "尹清楓逝世",
+    "description": "台灣武獲室執行長。",
+    "event_type": "people",
+    "region": "taiwan",
+    "scores": {
+      "historical_significance": 2,
+      "knowledge_value": 2,
+      "story_value": 2,
+      "uniqueness": 2,
+      "public_relevance": 2
+    },
+    "total_score": 10,
+    "source_text": "尹清楓，台灣武獲室執行長（1946年出生）",
+    "source_url": "https://zh.wikipedia.org/wiki/%E5%B0%B9%E6%B8%85%E6%A5%93"
+  },
+  {
+    "year": 1968,
+    "title": "電腦滑鼠首次公開演示",
+    "description": "美國發明家首次公開演示滑鼠與圖形介面。",
+    "event_type": "science_technology",
+    "region": "world",
+    "scores": {
+      "historical_significance": 2,
+      "knowledge_value": 2,
+      "story_value": 1,
+      "uniqueness": 2,
+      "public_relevance": 2
+    },
+    "total_score": 9,
+    "source_text": "美國發明家道格拉斯·恩格爾巴特首次公開演示滑鼠、超文字、圖形使用者介面等設計。",
+    "source_url": "https://zh.wikipedia.org/wiki/%E6%89%80%E6%9C%89%E6%BC%94%E7%A4%BA%E4%B9%8B%E6%AF%8D"
+  },
+  {
+    "year": 1979,
+    "title": "天花病毒宣告絕跡",
+    "description": "科學家宣布天花絕跡，為唯一人為撲滅疾病。",
+    "event_type": "science_technology",
+    "region": "world",
+    "scores": {
+      "historical_significance": 2,
+      "knowledge_value": 2,
+      "story_value": 1,
+      "uniqueness": 2,
+      "public_relevance": 2
+    },
+    "total_score": 9,
+    "source_text": "世界卫生组织聘僱的科學家宣布各地已经解决天花感染的可能，並表示天花已經絕跡，為唯一一種人為撲滅的感染疾病。",
+    "source_url": "https://zh.wikipedia.org/wiki/%E4%B8%96%E7%95%8C%E5%8D%AB%E7%94%9F%E7%BB%84%E7%BB%87"
+  },
+  {
+    "year": 1937,
+    "title": "辜顯榮逝世",
+    "description": "台灣實業家與貴族院議員。",
+    "event_type": "people",
+    "region": "taiwan",
+    "scores": {
+      "historical_significance": 2,
+      "knowledge_value": 2,
+      "story_value": 1,
+      "uniqueness": 1,
+      "public_relevance": 1
+    },
+    "total_score": 7,
+    "source_text": "辜顯榮，台灣實業家，首位出任大日本帝國貴族院議員的台灣人（1866年出生）",
+    "source_url": "https://zh.wikipedia.org/wiki/%E8%BE%9C%E9%A1%AF%E6%A6%AE"
+  },
+  {
+    "year": 2003,
+    "title": "柯受良逝世",
+    "description": "台灣演員與特技人。",
+    "event_type": "people",
+    "region": "taiwan",
+    "scores": {
+      "historical_significance": 1,
+      "knowledge_value": 1,
+      "story_value": 1,
+      "uniqueness": 1,
+      "public_relevance": 2
+    },
+    "total_score": 6,
+    "source_text": "柯受良，台灣演員、特技人（1953年出生）",
+    "source_url": "https://zh.wikipedia.org/wiki/%E6%9F%AF%E5%8F%97%E8%89%AF"
+  },
+  {
+    "year": null,
+    "title": "美國羊駝日",
+    "description": "美國的趣味節日，適合認識可愛羊駝。",
+    "event_type": "fun_day",
+    "region": "fun",
+    "scores": {
+      "historical_significance": 0,
+      "knowledge_value": 1,
+      "story_value": 1,
+      "uniqueness": 2,
+      "public_relevance": 1
+    },
+    "total_score": 5,
+    "source_text": "15 hours ago · December 9 observances span Tanzania (Independence Day) and the U.S., which hosts International Anti-Corruption Day, National Pastry Day, National Llama Day, and Genocide Prevention Day.",
+    "source_url": "https://nationaltoday.com/december-9/"
+  },
+  {
+    "year": null,
+    "title": "聖誕卡片日",
+    "description": "動手製作聖誕卡片，享受美好的節日時光。",
+    "event_type": "fun_day",
+    "region": "fun",
+    "scores": {
+      "historical_significance": 0,
+      "knowledge_value": 1,
+      "story_value": 1,
+      "uniqueness": 1,
+      "public_relevance": 2
+    },
+    "total_score": 5,
+    "source_text": "What national holidays are on Dec 9? December 9 has 9 national days, including National Pastry Day and Christmas Card Day. Turn apple pastry and card making into a kitchen session with techno.",
+    "source_url": "https://www.daysoftheyear.com/days/dec/09/"
+  },
+  {
+    "year": null,
+    "title": "美國糕點日",
+    "description": "美國的趣味節日，適合吃塊美味糕點。",
+    "event_type": "fun_day",
+    "region": "fun",
+    "scores": {
+      "historical_significance": 0,
+      "knowledge_value": 1,
+      "story_value": 1,
+      "uniqueness": 1,
+      "public_relevance": 1
+    },
+    "total_score": 4,
+    "source_text": "15 hours ago · December 9 observances span Tanzania (Independence Day) and the U.S., which hosts International Anti-Corruption Day, National Pastry Day, National Llama Day, and Genocide Prevention Day.",
+    "source_url": "https://nationaltoday.com/december-9/"
+  }
+]

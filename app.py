@@ -77,3 +77,4 @@ with widget:
             st.write(top["description"])
         else:
             st.write("內容整理中，敬請期待！")
+    st.caption("※ AI 整理，內容僅供參考")  # 內容沒有經過人工審核（PRD §1.5）
