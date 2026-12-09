@@ -3,6 +3,8 @@ from datetime import date
 
 import streamlit as st
 
+import database
+
 today = date.today()
 
 with open("style.css", encoding="utf-8") as file:
@@ -25,9 +27,23 @@ default_day = min(today.day, days_in_month)
 with col_day:
     day = st.selectbox("日期", list(range(1, days_in_month + 1)), index=default_day - 1)
 
+# 查詢這一天已核准的資料（已依總分由高到低排序），依地區分組
+records = database.get_approved_records(month, day)
+sections = {
+    "世界歷史": [r for r in records if r["region"] == "world"],
+    "台灣歷史": [r for r in records if r["region"] == "taiwan"],
+    "今日有點不一樣": [],  # 趣味日資料之後再加入
+}
+
 with widget:
     st.subheader(f"{month} 月 {day} 日")
     st.caption("時光便利貼 Today in History")
-    for section in ["世界歷史", "台灣歷史", "今日有點不一樣"]:
+    for section, items in sections.items():
         st.markdown(f'<span class="section-tag">{section}</span>', unsafe_allow_html=True)
-        st.write("內容整理中，敬請期待！")
+        if items:
+            top = items[0]  # 每個區塊只顯示總分最高的 1 則
+            year_text = f"{top['year']} · " if top["year"] else ""
+            st.markdown(f"**{year_text}{top['title']}**")
+            st.write(top["description"])
+        else:
+            st.write("內容整理中，敬請期待！")
