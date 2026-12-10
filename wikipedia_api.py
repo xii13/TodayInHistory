@@ -1,6 +1,7 @@
 import requests
 
-HEADERS = {"User-Agent": "TodayInHistory/1.0 (student project)"}
+# Accept-Language 設為 zh-TW：請 Wikipedia 直接回傳台灣繁體與台灣用詞
+HEADERS = {"User-Agent": "TodayInHistory/1.0 (student project)", "Accept-Language": "zh-TW"}
 
 # Wikipedia 的類別名稱 → 我們的 kind
 KINDS = {"events": "event", "births": "birth", "deaths": "death"}
@@ -38,6 +39,8 @@ def get_onthisday(month, day):
                 "kind": kind,
                 "text": item.get("text", ""),
                 "source_url": source_url,
+                # 相關條目名稱（例如「美麗島事件」），讓 AI 能用大家熟悉的名稱命名
+                "pages": [page.get("normalizedtitle", page["title"]) for page in pages],
             })
     return records
 

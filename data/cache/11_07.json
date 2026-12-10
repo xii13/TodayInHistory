@@ -1,9 +1,9 @@
 [
   {
-    "year": 1917,
-    "title": "攻佔冬宮",
-    "description": "在阿芙乐尔号巡洋舰炮击冬宫後，布尔什维克水兵向冬宮发动进攻並占领。",
-    "event_type": "politics_society",
+    "year": 1993,
+    "title": "比薩斜塔停止傾斜",
+    "description": "經過維護工作，比薩斜塔停止了長達800年的緩慢傾斜趨勢。",
+    "event_type": "science_technology",
     "region": "world",
     "scores": {
       "historical_significance": 2,
@@ -13,12 +13,29 @@
       "public_relevance": 2
     },
     "total_score": 10,
-    "source_text": "在阿芙乐尔号巡洋舰炮击俄罗斯临时政府所在地冬宫后，列宁领导的布尔什维克水兵向冬宫发动进攻，并于次日凌晨2点占领冬宫。",
+    "source_text": "義大利比薩斜塔的維護工作初見成效，比薩斜塔停止了長達800年的緩慢傾斜趨勢。",
+    "source_url": "https://zh.wikipedia.org/wiki/%E6%AF%94%E8%90%A8%E6%96%9C%E5%A1%94"
+  },
+  {
+    "year": 1917,
+    "title": "十月革命冬宮之戰",
+    "description": "列寧領導布爾什維克水兵向冬宮發動進攻，並成功占領。",
+    "event_type": "politics_society",
+    "region": "world",
+    "scores": {
+      "historical_significance": 2,
+      "knowledge_value": 2,
+      "story_value": 2,
+      "uniqueness": 1,
+      "public_relevance": 2
+    },
+    "total_score": 9,
+    "source_text": "在阿芙樂爾號巡洋艦炮擊俄羅斯臨時政府所在地冬宮後，列寧領導的布爾什維克水兵向冬宮發動進攻，並於次日凌晨2點占領冬宮。",
     "source_url": "https://zh.wikipedia.org/wiki/%E9%98%BF%E8%8A%99%E4%B9%90%E5%B0%94%E5%8F%B7%E5%B7%A1%E6%B4%8B%E8%88%B0"
   },
   {
     "year": 2015,
-    "title": "兩岸領導人首次會面",
+    "title": "兩岸領導人會面",
     "description": "海峽兩岸分治之後的首次兩岸領導人會面。",
     "event_type": "politics_society",
     "region": "taiwan",
@@ -34,21 +51,21 @@
     "source_url": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E5%B3%BD%E5%85%A9%E5%B2%B8%E9%97%9C%E4%BF%82"
   },
   {
-    "year": 1993,
-    "title": "比薩斜塔停止傾斜",
-    "description": "意大利比萨斜塔的维护工作初见成效，停止了长达800年的缓慢倾斜。",
-    "event_type": "curious_history",
+    "year": 1631,
+    "title": "水星凌日歷史首觀",
+    "description": "法國科學家皮埃爾·伽桑狄完成人類歷史上首次觀測。",
+    "event_type": "science_technology",
     "region": "world",
     "scores": {
-      "historical_significance": 1,
+      "historical_significance": 2,
       "knowledge_value": 2,
-      "story_value": 2,
+      "story_value": 1,
       "uniqueness": 2,
-      "public_relevance": 2
+      "public_relevance": 1
     },
-    "total_score": 9,
-    "source_text": "意大利比萨斜塔的维护工作初见成效，比萨斜塔停止了长达800年的缓慢倾斜趋势。",
-    "source_url": "https://zh.wikipedia.org/wiki/%E6%AF%94%E8%90%A8%E6%96%9C%E5%A1%94"
+    "total_score": 8,
+    "source_text": "法國科學家、數學家皮埃爾·伽桑狄觀測水星凌日，這是人類歷史上第一次。",
+    "source_url": "https://zh.wikipedia.org/wiki/%E7%9A%AE%E5%9F%83%E5%B0%94%C2%B7%E4%BC%BD%E6%A1%91%E7%8B%84"
   },
   {
     "year": 1992,
@@ -68,23 +85,6 @@
     "source_url": "https://zh.wikipedia.org/wiki/1992%E5%B9%B4"
   },
   {
-    "year": 1631,
-    "title": "首次觀測水星凌日",
-    "description": "法国科学家、数学家皮埃尔·伽桑狄观测水星凌日，这是人类历史上第一次。",
-    "event_type": "science_technology",
-    "region": "world",
-    "scores": {
-      "historical_significance": 1,
-      "knowledge_value": 2,
-      "story_value": 1,
-      "uniqueness": 2,
-      "public_relevance": 1
-    },
-    "total_score": 7,
-    "source_text": "法国科学家、数学家皮埃尔·伽桑狄观测水星凌日，这是人类历史上第一次。",
-    "source_url": "https://zh.wikipedia.org/wiki/%E7%9A%AE%E5%9F%83%E5%B0%94%C2%B7%E4%BC%BD%E6%A1%91%E7%8B%84"
-  },
-  {
     "year": 2010,
     "title": "孫大偉逝世",
     "description": "台灣廣告製作人、作家。",
@@ -100,5 +100,56 @@
     "total_score": 5,
     "source_text": "孫大偉，台灣廣告製作人、作家（1951年出生）",
     "source_url": "https://zh.wikipedia.org/wiki/%E5%AD%AB%E5%A4%A7%E5%81%89_(%E5%BB%A3%E5%91%8A%E4%BA%BA)"
+  },
+  {
+    "year": null,
+    "title": "美國視黃醇日",
+    "description": "適合注重保養與護膚的趣味日子。",
+    "event_type": "fun_day",
+    "region": "fun",
+    "scores": {
+      "historical_significance": 0,
+      "knowledge_value": 1,
+      "story_value": 0,
+      "uniqueness": 1,
+      "public_relevance": 1
+    },
+    "total_score": 3,
+    "source_text": "November 7 has 12 national days, including National Retinol Day and National Hug A Bear Day. Settle in with skincare, a cuddly bear and a chocolate treat.",
+    "source_url": "https://www.daysoftheyear.com/days/nov/07/"
+  },
+  {
+    "year": null,
+    "title": "美國野牛日",
+    "description": "慶祝美國國家哺乳動物的野生動物日。",
+    "event_type": "fun_day",
+    "region": "fun",
+    "scores": {
+      "historical_significance": 0,
+      "knowledge_value": 1,
+      "story_value": 0,
+      "uniqueness": 1,
+      "public_relevance": 1
+    },
+    "total_score": 3,
+    "source_text": "On November 7, National Cancer Awareness Day is the most globally significant health observance. National Bison Day is the most recognized U.S. wildlife observance, celebrating the national mammal, and Hug a Bear Day is the most recognized pop culture observance.",
+    "source_url": "https://nationaltoday.com/november-7/"
+  },
+  {
+    "year": null,
+    "title": "杏仁黑巧克力日",
+    "description": "專屬於黑巧克力與美味杏仁的零食日。",
+    "event_type": "fun_day",
+    "region": "fun",
+    "scores": {
+      "historical_significance": 0,
+      "knowledge_value": 1,
+      "story_value": 0,
+      "uniqueness": 1,
+      "public_relevance": 1
+    },
+    "total_score": 3,
+    "source_text": "Explore 11 holidays and national days on November 7, including National Hug a Bear Day, National Bittersweet Chocolate with Almonds Day, National Bison Day, and more.",
+    "source_url": "https://www.holidaycalendar.io/day/november-7-holidays"
   }
 ]

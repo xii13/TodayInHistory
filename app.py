@@ -10,6 +10,9 @@ import fun_search
 import wikipedia_api
 
 
+FUN_ERROR = "趣味日暫時無法整理，請稍後再試。"  # 趣味日失敗時的提示
+
+
 def load_day(month, day):
     """讀取或整理某一天的內容。回傳（結果清單, 錯誤提示清單）。"""
     # 快取：這一天整理過就直接讀檔，沒有才即時抓取並交給 Gemini 整理
@@ -32,7 +35,7 @@ def load_day(month, day):
                 results = results + ai_helper.organize_fun(month, day, search_results)  # 兩份結果接在一起
             except Exception as error:
                 print("趣味日整理失敗：", error)
-                errors.append("趣味日暫時無法整理，請稍後再試。")
+                errors.append(FUN_ERROR)
         if results and not errors:  # 全部成功才存檔，避免存到缺一半的結果
             cache_path.parent.mkdir(parents=True, exist_ok=True)
             with open(cache_path, "w", encoding="utf-8") as file:
@@ -90,5 +93,7 @@ with widget:
             year_text = f"{top['year']} · " if top["year"] else ""
             st.markdown(f"**{year_text}{top['title']}**")
             st.write(top["description"])
+        elif section == "今日有點不一樣" and FUN_ERROR not in errors:
+            st.write("今日不有趣...")  # 搜尋成功，但 AI 判斷當天沒有趣味日
         else:
             st.write("內容整理中，敬請期待！")

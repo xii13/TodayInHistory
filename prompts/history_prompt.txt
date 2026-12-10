@@ -14,6 +14,7 @@
 - kind：event（歷史事件）、birth（出生）、death（逝世）
 - text：來源原文
 - source_url：來源網址
+- pages：Wikipedia 標註的相關條目名稱（例如「美麗島事件」）
 
 【三、挑選規則】
 1. 從全部資料中，挑出 region 為 world 的前 3 名、region 為 taiwan 的前 3 名，依五項評分的總分由高到低。
@@ -51,8 +52,10 @@ kind 為 birth 或 death 時，通常使用 people。
 【七、文字規則】
 1. 一律使用繁體中文（原文為簡體時要轉換）。
 2. title：簡潔、清楚、有吸引力，不可誇大，最多 15 個字。
+   title 必須描述 text 中當天實際發生的那件事本身，不可換成更大、更概括的事件名稱（例如 text 寫「某人搭機飛往台灣，至此政府遷台」，title 應寫「某人飛抵台灣」，不可寫「政府遷台」）。
 3. description：顯示在標題下方的一句說明，目標 15 至 18 個字（標點符號也算字數），絕對不可超過 20 個字。太長時刪去次要細節，只留最核心的事實。不要重複標題已經說過的內容。
 4. title 與 description 只能使用 text 中出現的資訊，即使你知道更多也不可寫入；不確定的資訊不可寫成確定事實。
+   例外：如果 pages 中有這件事的正式名稱（例如 text 描述高雄的警民衝突，pages 有「美麗島事件」），title 應使用該名稱。
 5. kind 為 birth 或 death 時，只能根據 text 描述此人的身分（例如國籍、職業），不可補充生平事蹟、成就、死因或事件經過。
 6. 不要在 title 或 description 中寫出年份或日期（畫面會另外顯示年份）。
 
@@ -77,7 +80,7 @@ kind 為 birth 或 death 時，通常使用 people。
 
 【九、範例】
 輸入（節錄）：
-[{"id": 0, "year": 2019, "kind": "event", "text": "紐西蘭懷特島火山爆發造成至少5人死亡、27人失蹤。", "source_url": "https://zh.wikipedia.org/wiki/2019年紐西蘭懷特島火山爆發"}]
+[{"id": 0, "year": 2019, "kind": "event", "text": "紐西蘭懷特島火山爆發造成至少5人死亡、27人失蹤。", "source_url": "https://zh.wikipedia.org/wiki/2019年紐西蘭懷特島火山爆發", "pages": ["2019年紐西蘭懷特島火山爆發", "懷特島"]}]
 
 輸出（節錄其中一筆）：
 [{"id": 0, "title": "紐西蘭懷特島火山爆發", "description": "造成至少5人死亡、27人失蹤。", "region": "world", "event_type": "disasters_special", "scores": {"historical_significance": 1, "knowledge_value": 1, "story_value": 1, "uniqueness": 1, "public_relevance": 1}}]
