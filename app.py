@@ -1,5 +1,6 @@
 import calendar
 import json
+import random
 from datetime import date
 from pathlib import Path
 
@@ -71,6 +72,7 @@ clicked = st.button("🔍", key="query", help="查詢")  # 外觀在 style.css �
 if "query_date" not in st.session_state or clicked:
     st.session_state.query_date = (month, day)
     st.session_state.results, st.session_state.errors = load_day(month, day)
+    random.shuffle(st.session_state.results)  # 打亂順序：每次查詢，各區顯示的那一則都可能不同
 query_month, query_day = st.session_state.query_date
 results = st.session_state.results
 errors = st.session_state.errors
@@ -89,7 +91,9 @@ with widget:
     for section, items in sections.items():
         st.markdown(f'<span class="section-tag">{section}</span>', unsafe_allow_html=True)
         if items:
-            top = items[0]  # 每個區塊只顯示總分最高的 1 則
+            best = max(r["total_score"] for r in items)  # 這一區的最高分
+            choices = [r for r in items if r["total_score"] >= best - 2]  # 只留跟最高分差 2 分以內的
+            top = choices[0]  # 每個區塊只顯示 1 則（查詢時已打亂順序，所以是隨機的一則）
             year_text = f"{top['year']} · " if top["year"] else ""
             st.markdown(f"**{year_text}{top['title']}**")
             st.write(top["description"])

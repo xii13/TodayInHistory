@@ -1,10 +1,10 @@
 [
   {
-    "year": 1936,
-    "title": "愛德華八世退位",
-    "description": "為迎娶美國失婚名流簽署退位文件，成英國唯一自願退位君主。",
+    "year": 1979,
+    "title": "美麗島事件",
+    "description": "高雄爆發嚴重警民衝突，引發後續的大規模逮捕與審判。",
     "event_type": "politics_society",
-    "region": "world",
+    "region": "taiwan",
     "scores": {
       "historical_significance": 2,
       "knowledge_value": 2,
@@ -13,54 +13,20 @@
       "public_relevance": 2
     },
     "total_score": 10,
-    "source_text": "英國國王愛德華八世為了迎娶美國失婚名流華里絲·辛普森而簽署退位文件，成為英國史上唯一自願退位的君主。",
-    "source_url": "https://zh.wikipedia.org/wiki/%E8%8B%B1%E5%9B%BD%E5%90%9B%E4%B8%BB"
-  },
-  {
-    "year": 1949,
-    "title": "中華民國政府遷台",
-    "description": "蔣中正與蔣經國搭機從四川成都飛往台灣。",
-    "event_type": "politics_society",
-    "region": "taiwan",
-    "scores": {
-      "historical_significance": 2,
-      "knowledge_value": 2,
-      "story_value": 2,
-      "uniqueness": 1,
-      "public_relevance": 2
-    },
-    "total_score": 9,
-    "source_text": "蔣中正與蔣經國從四川成都搭機飛往台灣，至此中華民國政府遷台。",
-    "source_url": "https://zh.wikipedia.org/wiki/%E8%94%A3%E4%B8%AD%E6%AD%A3"
-  },
-  {
-    "year": 1979,
-    "title": "美麗島事件",
-    "description": "黨外運動人士在高雄市發起遊行演講期間發生警民衝突。",
-    "event_type": "politics_society",
-    "region": "taiwan",
-    "scores": {
-      "historical_significance": 2,
-      "knowledge_value": 2,
-      "story_value": 2,
-      "uniqueness": 1,
-      "public_relevance": 2
-    },
-    "total_score": 9,
     "source_text": "臺灣黨外運動人士在高雄市發起遊行演講期間發生嚴重警民衝突，隨後中華民國政府對黨外運動人士展開大規模逮捕與審判。",
     "source_url": "https://zh.wikipedia.org/wiki/%E9%BB%A8%E5%A4%96%E9%81%8B%E5%8B%95"
   },
   {
     "year": 1993,
     "title": "尹清楓命案",
-    "description": "中華民國海軍軍官尹清楓被殺害，進而引發軍購醜聞。",
-    "event_type": "disasters_special",
+    "description": "中華民國海軍軍官遭殺害，進而引發後續軍購醜聞。",
+    "event_type": "politics_society",
     "region": "taiwan",
     "scores": {
       "historical_significance": 2,
-      "knowledge_value": 2,
+      "knowledge_value": 1,
       "story_value": 2,
-      "uniqueness": 1,
+      "uniqueness": 2,
       "public_relevance": 2
     },
     "total_score": 9,
@@ -68,26 +34,60 @@
     "source_url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E6%B5%B7%E8%BB%8D"
   },
   {
-    "year": 1901,
-    "title": "設立第一屆諾貝爾獎",
-    "description": "根據瑞典化學家諾貝爾遺囑在其逝世五周年設立。",
-    "event_type": "culture_entertainment",
+    "year": 1896,
+    "title": "阿爾弗雷德·諾貝爾逝世",
+    "description": "瑞典化學家與發明家，也是諾貝爾獎設立的關鍵人物。",
+    "event_type": "people",
     "region": "world",
     "scores": {
       "historical_significance": 2,
       "knowledge_value": 2,
-      "story_value": 1,
-      "uniqueness": 2,
+      "story_value": 2,
+      "uniqueness": 1,
       "public_relevance": 2
     },
     "total_score": 9,
-    "source_text": "根據瑞典化學家阿爾弗雷德·諾貝爾遺囑，在其逝世五周年紀念日設立第一屆諾貝爾獎。",
+    "source_text": "阿爾弗雷德·諾貝爾，瑞典化學家和發明家（1833年出生）",
     "source_url": "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%B0%94%E5%BC%97%E9%9B%B7%E5%BE%B7%C2%B7%E8%AF%BA%E8%B4%9D%E5%B0%94"
+  },
+  {
+    "year": 1936,
+    "title": "英國國王愛德華八世退位",
+    "description": "為了迎娶美國失婚名流，成為英國史上唯一自願退位的君主。",
+    "event_type": "politics_society",
+    "region": "world",
+    "scores": {
+      "historical_significance": 2,
+      "knowledge_value": 2,
+      "story_value": 2,
+      "uniqueness": 2,
+      "public_relevance": 1
+    },
+    "total_score": 9,
+    "source_text": "英國國王愛德華八世為了迎娶美國失婚名流華里絲·辛普森而簽署退位文件，成為英國史上唯一自願退位的君主。",
+    "source_url": "https://zh.wikipedia.org/wiki/%E8%8B%B1%E5%9B%BD%E5%90%9B%E4%B8%BB"
+  },
+  {
+    "year": 1949,
+    "title": "中華民國政府遷台",
+    "description": "蔣中正與蔣經國搭機飛抵台灣，開啟兩岸分治歷史。",
+    "event_type": "politics_society",
+    "region": "taiwan",
+    "scores": {
+      "historical_significance": 2,
+      "knowledge_value": 2,
+      "story_value": 1,
+      "uniqueness": 1,
+      "public_relevance": 2
+    },
+    "total_score": 8,
+    "source_text": "蔣中正與蔣經國從四川成都搭機飛往台灣，至此中華民國政府遷台。",
+    "source_url": "https://zh.wikipedia.org/wiki/%E8%94%A3%E4%B8%AD%E6%AD%A3"
   },
   {
     "year": 1868,
     "title": "世界第一盞交通號誌",
-    "description": "英國西敏宮前街道交會處設置類似鐵路號誌機的煤氣燈。",
+    "description": "英國西敏宮前設置的煤氣燈，成為交通號誌之始。",
     "event_type": "science_technology",
     "region": "world",
     "scores": {
@@ -103,8 +103,8 @@
   },
   {
     "year": null,
-    "title": "聖誕毛衣日",
-    "description": "舉辦派對並拍照的節日，適合穿上 festive 毛衣。",
+    "title": "節慶毛衣日",
+    "description": "適合舉辦穿著節慶毛衣的派對。",
     "event_type": "fun_day",
     "region": "fun",
     "scores": {
@@ -121,7 +121,7 @@
   {
     "year": null,
     "title": "杜威十進位圖書分類法日",
-    "description": "美國的趣味節日，紀念杜威十進位圖書分類法。",
+    "description": "美國的趣味紀念日與圖書分類相關。",
     "event_type": "fun_day",
     "region": "fun",
     "scores": {
@@ -132,13 +132,13 @@
       "public_relevance": 1
     },
     "total_score": 5,
-    "source_text": "3 hours ago · What countries celebrate holidays on December 10? December 10 observances span Thailand (Constitution Day), Iraq (Victory Day), Sweden (Nobel Prize ceremony), and the U.S., which hosts Human Rights Day, National Lager Day, Dewey Decimal System Day, and International Animal Rights Day.",
+    "source_text": "6 hours ago · What countries celebrate holidays on December 10? December 10 observances span Thailand (Constitution Day), Iraq (Victory Day), Sweden (Nobel Prize ceremony), and the U.S., which hosts Human Rights Day, National Lager Day, Dewey Decimal System Day, and International Animal Rights Day.",
     "source_url": "https://nationaltoday.com/december-10/"
   },
   {
     "year": null,
-    "title": "美國拉格啤酒日",
-    "description": "美國的趣味節日，適合進行拉格啤酒品嚐。",
+    "title": "愛爾蘭清啤酒日",
+    "description": "適合品嚐清啤酒的趣味節日。",
     "event_type": "fun_day",
     "region": "fun",
     "scores": {

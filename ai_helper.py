@@ -56,9 +56,15 @@ def merge_results(records, items):
             print(f"提醒：說明超過 20 字（{len(item['description'])} 字）：{item['description']}")
 
         raw = raw_by_id[item["id"]]
+        title = item["title"]
+        # 人物的標題由程式補上「出生」或「逝世」，不靠 AI 記得寫
+        if raw["kind"] == "birth" and "出生" not in title:
+            title += "出生"
+        elif raw["kind"] == "death" and "逝世" not in title:
+            title += "逝世"
         results.append({
             "year": raw["year"],              # 年份、原文、網址都來自原始資料，AI 碰不到
-            "title": item["title"],
+            "title": title,
             "description": item["description"],
             "event_type": item["event_type"],
             "region": item["region"],
