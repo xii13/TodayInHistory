@@ -36,7 +36,7 @@
   {
     "year": 1896,
     "title": "阿爾弗雷德·諾貝爾逝世",
-    "description": "瑞典化學家與發明家，也是諾貝爾獎設立的關鍵人物。",
+    "description": "瑞典化學家和發明家。",
     "event_type": "people",
     "region": "world",
     "scores": {
@@ -70,7 +70,7 @@
   {
     "year": 1949,
     "title": "中華民國政府遷台",
-    "description": "蔣中正與蔣經國搭機飛抵台灣，開啟兩岸分治歷史。",
+    "description": "蔣中正與蔣經國從四川成都搭機飛往台灣。",
     "event_type": "politics_society",
     "region": "taiwan",
     "scores": {
@@ -137,8 +137,8 @@
   },
   {
     "year": null,
-    "title": "愛爾蘭清啤酒日",
-    "description": "適合品嚐清啤酒的趣味節日。",
+    "title": "拉格啤酒日",
+    "description": "適合品嚐拉格啤酒的趣味節日。",
     "event_type": "fun_day",
     "region": "fun",
     "scores": {

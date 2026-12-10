@@ -52,8 +52,8 @@ def merge_results(records, items):
             continue
         used_ids.append(item["id"])
 
-        if len(item["description"]) > 20:  # 超過字數仍保留，只印出提醒
-            print(f"提醒：說明超過 20 字（{len(item['description'])} 字）：{item['description']}")
+        if len(item["description"]) > 30:  # 超過字數仍保留，只印出提醒
+            print(f"提醒：說明超過 30 字（{len(item['description'])} 字）：{item['description']}")
 
         raw = raw_by_id[item["id"]]
         title = item["title"]
